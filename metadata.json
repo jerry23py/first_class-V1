@@ -1,0 +1,6 @@
+{
+  "name": "FIRST CLASS",
+  "description": "Academic Intelligence Operating System (AIOS) — configurable programme delivery, assessment & mastery, live sessions & Study Pods, academic intelligence & AI Coach, and ecosystem operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

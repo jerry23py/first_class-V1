@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="signature">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FIRST CLASS — Academic Intelligence System</title>
+    <meta name="description" content="First class isn't a result you hope for. It's a level you train for. FIRST CLASS is an Academic Intelligence System helping students understand their starting point, focus on what matters, build disciplined study habits, and develop verified mastery with complementary AI and human coaching." />
+    <meta property="og:title" content="FIRST CLASS — Academic Intelligence System" />
+    <meta property="og:description" content="First class isn't a result you hope for. It's a level you train for. FIRST CLASS is an Academic Intelligence System helping students understand their starting point, focus on what matters, build disciplined study habits, and develop verified mastery with complementary AI and human coaching." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('fc_theme');
+          var theme = saved === 'light' || saved === 'dark' || saved === 'signature' ? saved : 'signature';
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'signature');
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,293 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ============================================================================
+   FIRST CLASS — Official 3-Theme Design Token System
+   Themes: signature (default), light, dark
+   ============================================================================ */
+
+:root,
+[data-theme="signature"] {
+  color-scheme: light;
+  /* Core brand palette */
+  --fc-navy: #14243B;
+  --fc-navy-deep: #0E1A2B;
+  --fc-gold: #C7A66A;
+  --fc-gold-ink: #8C6D32;
+  --fc-gold-soft: #F3EBDC;
+  --fc-ivory: #F5F2EA;
+  --fc-academic-blue: #7895B2;
+  --fc-forest: #263B34;
+  --fc-burgundy: #A64B4B;
+
+  /* Canvas & surfaces */
+  --fc-canvas: #F5F2EA;
+  --fc-surface: #FFFFFF;
+  --fc-surface-elevated: #FCFBF7;
+  --fc-surface-muted: #EFEAE0;
+  --fc-surface-tint: #E6ECEF;
+
+  /* Header chrome (distinctive Midnight Navy bar for FIRST CLASS Signature) */
+  --fc-header-bg: #14243B;
+  --fc-header-ink: #F5F2EA;
+  --fc-header-muted: #C4D0DF;
+  --fc-header-border: rgba(199, 166, 106, 0.35);
+  --fc-header-hover: rgba(255, 255, 255, 0.08);
+  --fc-header-active-underline: #C7A66A;
+
+  /* Typography */
+  --fc-ink: #14243B;
+  --fc-ink-secondary: #3A495E;
+  --fc-ink-muted: #566375;
+
+  /* Borders */
+  --fc-border: #DFD8C8;
+  --fc-border-strong: #C9BEA7;
+
+  /* Primary interactive accent */
+  --fc-accent: #14243B;
+  --fc-accent-hover: #1E3453;
+  --fc-accent-text: #14243B;
+  --fc-accent-ink: #F5F2EA;
+  --fc-focus-ring: #A88442;
+
+  /* Semantic statuses (always paired with icon + text label in UI) */
+  --fc-forest-ink: #263B34;
+  --fc-forest-bg: #EAF1ED;
+  --fc-forest-border: #B8CBC0;
+
+  --fc-warn-ink: #7A5416;
+  --fc-warn-bg: #F9F1DF;
+  --fc-warn-border: #E5CD96;
+
+  --fc-danger-ink: #8C3131;
+  --fc-danger-bg: #F9ECEC;
+  --fc-danger-border: #E5BDBD;
+
+  /* Elevation & imagery scrim */
+  --fc-shadow-card: 0 1px 2px rgba(20, 36, 59, 0.05), 0 4px 14px rgba(20, 36, 59, 0.04);
+  --fc-shadow-overlay: 0 16px 40px rgba(14, 26, 43, 0.24);
+  --fc-scrim: linear-gradient(95deg, rgba(20, 36, 59, 0.94) 0%, rgba(20, 36, 59, 0.78) 55%, rgba(20, 36, 59, 0.52) 100%);
+  --fc-banner-border: rgba(199, 166, 106, 0.4);
+  --fc-hero-backdrop: radial-gradient(circle at 88% 12%, rgba(199, 166, 106, 0.14), transparent 44%), linear-gradient(180deg, #F5F2EA 0%, #EFE9DC 100%);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --fc-navy: #14243B;
+  --fc-navy-deep: #0F1D30;
+  --fc-gold: #B08D4F;
+  --fc-gold-ink: #7D602A;
+  --fc-gold-soft: #F5EFE3;
+  --fc-ivory: #FFFFFF;
+  --fc-academic-blue: #4E7294;
+  --fc-forest: #166534;
+  --fc-burgundy: #991B1B;
+
+  --fc-canvas: #F4F6F9;
+  --fc-surface: #FFFFFF;
+  --fc-surface-elevated: #FFFFFF;
+  --fc-surface-muted: #F1F4F8;
+  --fc-surface-tint: #EBF1F6;
+
+  --fc-header-bg: #FFFFFF;
+  --fc-header-ink: #14243B;
+  --fc-header-muted: #4A586B;
+  --fc-header-border: #D9E0E8;
+  --fc-header-hover: #F1F4F8;
+  --fc-header-active-underline: #1E3A5F;
+
+  --fc-ink: #14243B;
+  --fc-ink-secondary: #3E4C5E;
+  --fc-ink-muted: #566476;
+
+  --fc-border: #D9E0E8;
+  --fc-border-strong: #C4CED9;
+
+  --fc-accent: #1E3A5F;
+  --fc-accent-hover: #152B47;
+  --fc-accent-text: #1E3A5F;
+  --fc-accent-ink: #FFFFFF;
+  --fc-focus-ring: #1E3A5F;
+
+  --fc-forest-ink: #166534;
+  --fc-forest-bg: #EDF8F1;
+  --fc-forest-border: #B7E0C6;
+
+  --fc-warn-ink: #854D0E;
+  --fc-warn-bg: #FDF6E5;
+  --fc-warn-border: #EFD9A0;
+
+  --fc-danger-ink: #991B1B;
+  --fc-danger-bg: #FDF1F1;
+  --fc-danger-border: #F2C3C3;
+
+  --fc-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --fc-shadow-overlay: 0 16px 36px rgba(15, 23, 42, 0.16);
+  --fc-scrim: linear-gradient(95deg, rgba(20, 36, 59, 0.90) 0%, rgba(20, 36, 59, 0.72) 55%, rgba(20, 36, 59, 0.45) 100%);
+  --fc-banner-border: #D9E0E8;
+  --fc-hero-backdrop: #F4F6F9;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --fc-navy: #0F1A2A;
+  --fc-navy-deep: #0B1320;
+  --fc-gold: #C7A66A;
+  --fc-gold-ink: #DFC38D;
+  --fc-gold-soft: rgba(199, 166, 106, 0.14);
+  --fc-ivory: #F1F5F9;
+  --fc-academic-blue: #8BA8C6;
+  --fc-forest: #6BA88C;
+  --fc-burgundy: #D98080;
+
+  /* Deep charcoal & midnight navy — never pure black */
+  --fc-canvas: #0E1726;
+  --fc-surface: #152236;
+  --fc-surface-elevated: #1A2A42;
+  --fc-surface-muted: #1D2D45;
+  --fc-surface-tint: #233754;
+
+  --fc-header-bg: #111C2E;
+  --fc-header-ink: #F1F5F9;
+  --fc-header-muted: #A9B8CC;
+  --fc-header-border: #263850;
+  --fc-header-hover: rgba(255, 255, 255, 0.06);
+  --fc-header-active-underline: #C7A66A;
+
+  --fc-ink: #F1F5F9;
+  --fc-ink-secondary: #C8D3E1;
+  --fc-ink-muted: #9AA9BE;
+
+  --fc-border: #263850;
+  --fc-border-strong: #364C6B;
+
+  --fc-accent: #C7A66A;
+  --fc-accent-hover: #D6B87F;
+  --fc-accent-text: #DFC38D;
+  --fc-accent-ink: #0F1A2A;
+  --fc-focus-ring: #C7A66A;
+
+  --fc-forest-ink: #9AD4B8;
+  --fc-forest-bg: rgba(38, 99, 72, 0.24);
+  --fc-forest-border: rgba(107, 168, 140, 0.42);
+
+  --fc-warn-ink: #F0CA82;
+  --fc-warn-bg: rgba(168, 118, 32, 0.22);
+  --fc-warn-border: rgba(224, 179, 86, 0.42);
+
+  --fc-danger-ink: #F0AAAA;
+  --fc-danger-bg: rgba(166, 75, 75, 0.24);
+  --fc-danger-border: rgba(217, 128, 128, 0.42);
+
+  --fc-shadow-card: 0 2px 10px rgba(4, 10, 20, 0.35);
+  --fc-shadow-overlay: 0 20px 44px rgba(2, 6, 14, 0.6);
+  --fc-scrim: linear-gradient(95deg, rgba(11, 19, 32, 0.95) 0%, rgba(14, 23, 38, 0.80) 58%, rgba(14, 23, 38, 0.56) 100%);
+  --fc-banner-border: rgba(199, 166, 106, 0.32);
+  --fc-hero-backdrop: radial-gradient(circle at 86% 10%, rgba(120, 149, 178, 0.14), transparent 44%), linear-gradient(180deg, #0E1726 0%, #111D30 100%);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--fc-canvas);
+    color: var(--fc-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--fc-canvas);
+    color: var(--fc-ink);
+    min-height: 100vh;
+    overflow-x: clip;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Accessible form defaults across all 3 themes */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    background-color: var(--fc-surface);
+    color: var(--fc-ink);
+    border-color: var(--fc-border-strong);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--fc-ink-muted);
+    opacity: 0.85;
+  }
+
+  option {
+    background-color: var(--fc-surface);
+    color: var(--fc-ink);
+  }
+
+  /* Keyboard focus ring — visible in every theme */
+  :focus-visible {
+    outline: 2px solid var(--fc-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Signature card micro-refinement & gold rule utilities */
+.fc-card {
+  background-color: var(--fc-surface);
+  border: 1px solid var(--fc-border);
+  border-radius: 0.75rem;
+  box-shadow: var(--fc-shadow-card);
+}
+
+.fc-card-muted {
+  background-color: var(--fc-surface-muted);
+  border: 1px solid var(--fc-border);
+  border-radius: 0.75rem;
+}
+
+.fc-gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--fc-gold) 0%, var(--fc-border) 65%, transparent 100%);
+}
+
+[data-theme="signature"] .fc-signature-ring {
+  border-color: var(--fc-banner-border);
+}
+
+/* Tour highlight ring */
+[data-tour-active="true"] {
+  position: relative;
+  z-index: 45;
+  box-shadow: 0 0 0 3px var(--fc-gold), 0 0 0 6px rgba(20, 36, 59, 0.25);
+  border-radius: 0.5rem;
+}
+
+/* Subtle selection color */
+::selection {
+  background-color: color-mix(in srgb, var(--fc-gold) 28%, transparent);
+  color: var(--fc-ink);
+}

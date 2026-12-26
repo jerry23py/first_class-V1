@@ -1,0 +1,5075 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account record with isolated PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "primaryRole": {
+          "type": "string",
+          "enum": [
+            "super_admin",
+            "programme_admin",
+            "content_editor",
+            "academic_facilitator",
+            "tutor",
+            "academic_coach",
+            "assessor",
+            "study_pod_leader",
+            "student"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "suspended"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "primaryRole",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserEnrollment": {
+      "title": "UserEnrollment",
+      "description": "Lightweight index of cohorts a user belongs to.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "cohortId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "cohortName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "programmeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "programmeTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "withdrawn",
+            "completed"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "cohortId",
+        "cohortName",
+        "programmeId",
+        "programmeTitle",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit administrator privilege record with granular permission groups and status, managed exclusively by active Super Admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "super_admin",
+            "programme_admin",
+            "content_editor"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "suspended",
+            "revoked"
+          ]
+        },
+        "permissionGroupIds": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string"
+          }
+        },
+        "permissions": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "role",
+        "grantedBy",
+        "createdAt"
+      ]
+    },
+    "RoleAssignment": {
+      "title": "RoleAssignment",
+      "description": "Scoped role assignment for RBAC.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "role": {
+          "type": "string"
+        },
+        "scopeType": {
+          "type": "string",
+          "enum": [
+            "global",
+            "programme",
+            "cohort"
+          ]
+        },
+        "scopeId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "revoked"
+          ]
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "scopeType",
+        "status",
+        "grantedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Programme": {
+      "title": "Programme",
+      "description": "Configurable programme template.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "durationWeeks": {
+          "type": "integer"
+        },
+        "objectives": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "targetAudience": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string"
+        },
+        "activeVersionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "title",
+        "description",
+        "durationWeeks",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProgrammeVersion": {
+      "title": "ProgrammeVersion",
+      "description": "Versioned curriculum structure.",
+      "type": "object",
+      "properties": {
+        "programmeId": {
+          "type": "string"
+        },
+        "versionNumber": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "mandatorySectionKeys": {
+          "type": "array"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "programmeId",
+        "versionNumber",
+        "label",
+        "status",
+        "mandatorySectionKeys",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CurriculumWeek": {
+      "title": "CurriculumWeek",
+      "description": "Reusable weekly learning structure.",
+      "type": "object",
+      "properties": {
+        "programmeId": {
+          "type": "string"
+        },
+        "versionId": {
+          "type": "string"
+        },
+        "weekNumber": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string"
+        },
+        "visibleSectionKeys": {
+          "type": "array"
+        },
+        "learningObjectives": {
+          "type": "array"
+        },
+        "competencies": {
+          "type": "array"
+        },
+        "modules": {
+          "type": "array",
+          "description": "Four editable weekly learning modules (id, orderIndex, title, description, estimatedMinutes, requiresAssessment, minPassPct, sequentialUnlock)."
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "programmeId",
+        "versionId",
+        "weekNumber",
+        "title",
+        "status",
+        "visibleSectionKeys",
+        "learningObjectives",
+        "competencies",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContentBlock": {
+      "title": "ContentBlock",
+      "description": "Universal content block with stable ID and contentVersion.",
+      "type": "object",
+      "properties": {
+        "programmeId": {
+          "type": "string"
+        },
+        "versionId": {
+          "type": "string"
+        },
+        "weekId": {
+          "type": "string"
+        },
+        "sectionKey": {
+          "type": "string"
+        },
+        "moduleId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "orderIndex": {
+          "type": "integer"
+        },
+        "blockType": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "downloadAllowed": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string"
+        },
+        "contentVersion": {
+          "type": "integer"
+        },
+        "providerAdapter": {
+          "type": "string",
+          "enum": ["external_url", "pending_storage", "inline_content", "platform_storage", "firebase_storage"]
+        },
+        "videoCompletionPercent": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 100
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "programmeId",
+        "versionId",
+        "weekId",
+        "sectionKey",
+        "orderIndex",
+        "blockType",
+        "title",
+        "required",
+        "downloadAllowed",
+        "status",
+        "contentVersion",
+        "providerAdapter",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContentRevision": {
+      "title": "ContentRevision",
+      "description": "Immutable content block revision history.",
+      "type": "object",
+      "properties": {
+        "blockId": {
+          "type": "string"
+        },
+        "contentVersion": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "sectionKey": {
+          "type": "string"
+        },
+        "blockType": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "archivedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "blockId",
+        "contentVersion",
+        "title",
+        "sectionKey",
+        "blockType",
+        "status",
+        "archivedBy",
+        "createdAt"
+      ]
+    },
+    "Cohort": {
+      "title": "Cohort",
+      "description": "Scheduled delivery of a programme version.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "programmeId": {
+          "type": "string"
+        },
+        "versionId": {
+          "type": "string"
+        },
+        "startDate": {
+          "type": "string"
+        },
+        "endDate": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "programmeId",
+        "versionId",
+        "startDate",
+        "endDate",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CohortMembership": {
+      "title": "CohortMembership",
+      "description": "Cohort enrollment record.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "roleInCohort": {
+          "type": "string",
+          "enum": [
+            "student",
+            "facilitator",
+            "coach",
+            "assessor"
+          ],
+          "description": "Unified cohort role; 'coach' represents Academic Coach (no separate mentor role)."
+        },
+        "status": {
+          "type": "string"
+        },
+        "enrolledBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "userId",
+        "displayName",
+        "roleInCohort",
+        "status",
+        "enrolledBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DeliveredWeek": {
+      "title": "DeliveredWeek",
+      "description": "Cohort-isolated published week snapshot.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "programmeId": {
+          "type": "string"
+        },
+        "versionId": {
+          "type": "string"
+        },
+        "weekId": {
+          "type": "string"
+        },
+        "weekNumber": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "visibleSectionKeys": {
+          "type": "array"
+        },
+        "learningObjectives": {
+          "type": "array"
+        },
+        "competencies": {
+          "type": "array"
+        },
+        "modules": {
+          "type": "array",
+          "description": "Four editable weekly learning modules snapshot."
+        },
+        "isReleased": {
+          "type": "boolean"
+        },
+        "releaseAt": {
+          "type": "string"
+        },
+        "releaseVersion": {
+          "type": "integer"
+        },
+        "releasedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "programmeId",
+        "versionId",
+        "weekId",
+        "weekNumber",
+        "title",
+        "visibleSectionKeys",
+        "learningObjectives",
+        "competencies",
+        "isReleased",
+        "releaseAt",
+        "releaseVersion",
+        "releasedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DeliveredBlock": {
+      "title": "DeliveredBlock",
+      "description": "Cohort-isolated published content block snapshot.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "weekId": {
+          "type": "string"
+        },
+        "blockId": {
+          "type": "string"
+        },
+        "sectionKey": {
+          "type": "string"
+        },
+        "moduleId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "orderIndex": {
+          "type": "integer"
+        },
+        "blockType": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "videoCompletionPercent": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 100
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "downloadAllowed": {
+          "type": "boolean"
+        },
+        "contentVersion": {
+          "type": "integer"
+        },
+        "isReleased": {
+          "type": "boolean"
+        },
+        "releasedBy": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "weekId",
+        "blockId",
+        "sectionKey",
+        "orderIndex",
+        "blockType",
+        "title",
+        "required",
+        "downloadAllowed",
+        "contentVersion",
+        "isReleased",
+        "releasedBy",
+        "updatedAt"
+      ]
+    },
+    "Rubric": {
+      "title": "Rubric",
+      "description": "Reusable assessment rubric template with criteria, performance levels, and pass score.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "competencyCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "passScore": {
+          "type": "integer"
+        },
+        "maxScore": {
+          "type": "integer"
+        },
+        "criteria": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "published",
+            "archived"
+          ]
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "competencyCode",
+        "passScore",
+        "maxScore",
+        "criteria",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LearningActivity": {
+      "title": "LearningActivity",
+      "description": "Cohort-scoped assignment, interactive worksheet, or quiz linked to a week and competency.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moduleId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "activityType": {
+          "type": "string",
+          "enum": [
+            "assignment",
+            "interactive_worksheet",
+            "quiz"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "purpose": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "competencyCode": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "rubricId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dueAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "maxAttempts": {
+          "type": "integer"
+        },
+        "passScore": {
+          "type": "integer"
+        },
+        "allowResubmission": {
+          "type": "boolean"
+        },
+        "worksheetFields": {
+          "type": "array"
+        },
+        "quizQuestions": {
+          "type": "array"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "contentVersion": {
+          "type": "integer"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "weekId",
+        "activityType",
+        "title",
+        "instructions",
+        "maxAttempts",
+        "allowResubmission",
+        "isPublished",
+        "contentVersion",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AssignmentSubmission": {
+      "title": "AssignmentSubmission",
+      "description": "Student assignment submission following the full lifecycle with separate assessor feedback.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "activityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "submitted",
+            "under_review",
+            "feedback_available",
+            "revision_requested",
+            "resubmitted",
+            "accepted"
+          ]
+        },
+        "textResponse": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "artifactUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "attemptNumber": {
+          "type": "integer"
+        },
+        "contentVersion": {
+          "type": "integer"
+        },
+        "assessorId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "feedbackSummary": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "activityId",
+        "weekId",
+        "userId",
+        "studentName",
+        "status",
+        "textResponse",
+        "artifactUrl",
+        "attemptNumber",
+        "contentVersion",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SubmissionHistoryEntry": {
+      "title": "SubmissionHistoryEntry",
+      "description": "Append-only immutable snapshot of every submission or resubmission.",
+      "type": "object",
+      "properties": {
+        "submissionId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "attemptNumber": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string"
+        },
+        "textResponse": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "artifactUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "contentVersion": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "submissionId",
+        "userId",
+        "attemptNumber",
+        "status",
+        "textResponse",
+        "artifactUrl",
+        "contentVersion",
+        "createdAt"
+      ]
+    },
+    "WorksheetResponse": {
+      "title": "WorksheetResponse",
+      "description": "Structured student response to an interactive worksheet.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "activityId": {
+          "type": "string"
+        },
+        "weekId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "submitted"
+          ]
+        },
+        "answers": {
+          "type": "object"
+        },
+        "contentVersion": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "activityId",
+        "weekId",
+        "userId",
+        "status",
+        "answers",
+        "contentVersion",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Immutable quiz attempt record separate from mastery.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "activityId": {
+          "type": "string"
+        },
+        "weekId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "attemptNumber": {
+          "type": "integer"
+        },
+        "answers": {
+          "type": "object"
+        },
+        "autoScore": {
+          "type": "integer"
+        },
+        "maxScore": {
+          "type": "integer"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "requiresManualReview": {
+          "type": "boolean"
+        },
+        "contentVersion": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "activityId",
+        "weekId",
+        "userId",
+        "attemptNumber",
+        "answers",
+        "autoScore",
+        "maxScore",
+        "passed",
+        "requiresManualReview",
+        "contentVersion",
+        "createdAt"
+      ]
+    },
+    "RubricEvaluation": {
+      "title": "RubricEvaluation",
+      "description": "Immutable assessor evaluation using a rubric with feedback and explicit mastery decision.",
+      "type": "object",
+      "properties": {
+        "submissionId": {
+          "type": "string"
+        },
+        "cohortId": {
+          "type": "string"
+        },
+        "activityId": {
+          "type": "string"
+        },
+        "rubricId": {
+          "type": "string"
+        },
+        "studentUserId": {
+          "type": "string"
+        },
+        "assessorId": {
+          "type": "string"
+        },
+        "totalScore": {
+          "type": "integer"
+        },
+        "maxScore": {
+          "type": "integer"
+        },
+        "criteriaScores": {
+          "type": "array"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "feedback_available",
+            "revision_requested",
+            "accepted"
+          ]
+        },
+        "feedback": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "competencyCode": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "masteryStatus": {
+          "type": "string",
+          "enum": [
+            "not_assessed",
+            "not_yet_demonstrated",
+            "developing",
+            "demonstrated",
+            "retained",
+            "transferred"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "submissionId",
+        "cohortId",
+        "activityId",
+        "rubricId",
+        "studentUserId",
+        "assessorId",
+        "totalScore",
+        "maxScore",
+        "criteriaScores",
+        "outcome",
+        "feedback",
+        "competencyCode",
+        "masteryStatus",
+        "createdAt"
+      ]
+    },
+    "CompletionRecord": {
+      "title": "CompletionRecord",
+      "description": "Content completion or student reflection record strictly separate from mastery.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "cohortId": {
+          "type": "string"
+        },
+        "programmeId": {
+          "type": "string"
+        },
+        "versionId": {
+          "type": "string"
+        },
+        "weekId": {
+          "type": "string"
+        },
+        "blockId": {
+          "type": "string"
+        },
+        "blockType": {
+          "type": "string"
+        },
+        "contentVersion": {
+          "type": "integer"
+        },
+        "recordKind": {
+          "type": "string"
+        },
+        "reflectionText": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "cohortId",
+        "programmeId",
+        "versionId",
+        "weekId",
+        "blockId",
+        "blockType",
+        "contentVersion",
+        "recordKind",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MasteryRecord": {
+      "title": "MasteryRecord",
+      "description": "Assessor-verified competency mastery record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "cohortId": {
+          "type": "string"
+        },
+        "competencyCode": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_assessed",
+            "not_yet_demonstrated",
+            "developing",
+            "demonstrated",
+            "retained",
+            "transferred"
+          ]
+        },
+        "evidenceNote": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "assessedBy": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "cohortId",
+        "competencyCode",
+        "status",
+        "assessedBy",
+        "updatedAt"
+      ]
+    },
+    "MetricDefinition": {
+      "title": "MetricDefinition",
+      "description": "Versioned Academic Intelligence Metric Registry entry.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_configured",
+            "draft_review",
+            "approved"
+          ]
+        },
+        "versionTag": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "approvalStatus": {
+          "type": "string",
+          "enum": [
+            "not_configured",
+            "draft_review",
+            "proposed_v1",
+            "approved",
+            "research_pending"
+          ]
+        },
+        "validationStatus": {
+          "type": "string",
+          "enum": [
+            "unvalidated",
+            "provisional_pending_validation",
+            "empirically_validated"
+          ]
+        },
+        "formulaSummary": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "componentWeights": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "thresholds": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "inputFields": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "evidenceSources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dataWindow": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "interpretationBands": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "missingDataPolicy": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "minimumEvidenceRule": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "limitations": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "dependentDecisionRules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "version": {
+          "type": "integer"
+        },
+        "missingDataLabel": {
+          "type": "string"
+        },
+        "ownerRole": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "category",
+        "status",
+        "missingDataLabel",
+        "ownerRole",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MetricVersionSnapshot": {
+      "title": "MetricVersionSnapshot",
+      "description": "Immutable append-only historical snapshot of a MetricDefinition version.",
+      "type": "object",
+      "properties": {
+        "metricCode": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "versionTag": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_configured",
+            "draft_review",
+            "approved"
+          ]
+        },
+        "missingDataLabel": {
+          "type": "string"
+        },
+        "ownerRole": {
+          "type": "string"
+        },
+        "changeNote": {
+          "type": "string"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "metricCode",
+        "version",
+        "name",
+        "category",
+        "status",
+        "missingDataLabel",
+        "ownerRole",
+        "createdBy",
+        "createdAt"
+      ]
+    },
+    "LiveSession": {
+      "title": "LiveSession",
+      "description": "Cohort live session with facilitator, safe meeting link adapter, and recording policy.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "weekId": {
+          "type": "string"
+        },
+        "moduleId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "sessionType": {
+          "type": "string",
+          "enum": [
+            "cohort_session",
+            "study_pod",
+            "masterclass",
+            "office_hours",
+            "individual_coaching",
+            "targeted_intervention"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "objectives": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "facilitatorId": {
+          "type": "string"
+        },
+        "facilitatorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "scheduledAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "durationMinutes": {
+          "type": "integer"
+        },
+        "liveRoomName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "isLocked": {
+          "type": "boolean"
+        },
+        "allowParticipantMic": {
+          "type": "boolean"
+        },
+        "allowParticipantScreenShare": {
+          "type": "boolean"
+        },
+        "hostStartedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "endedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "materialsUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "meetingUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "recordingUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "venue": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "prepNotes": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "recordingPolicy": {
+          "type": "string",
+          "enum": [
+            "not_recorded",
+            "optional_with_consent",
+            "recorded_with_notice"
+          ]
+        },
+        "recordingConsentRequired": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "scheduled",
+            "live",
+            "completed",
+            "cancelled"
+          ]
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "weekId",
+        "sessionType",
+        "title",
+        "facilitatorId",
+        "facilitatorName",
+        "scheduledAt",
+        "durationMinutes",
+        "recordingPolicy",
+        "recordingConsentRequired",
+        "status",
+        "isPublished",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Session attendance strictly separated from recording and competency mastery.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "present",
+            "late",
+            "absent",
+            "excused"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "joinCount": {
+          "type": "integer"
+        },
+        "rejoinCount": {
+          "type": "integer"
+        },
+        "totalDurationSeconds": {
+          "type": "integer"
+        },
+        "firstJoinedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lastLeftAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "recordedBy": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "sessionId",
+        "userId",
+        "displayName",
+        "status",
+        "recordedBy",
+        "updatedAt"
+      ]
+    },
+    "StudyPod": {
+      "title": "StudyPod",
+      "description": "Small accountability community within a cohort.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "leaderUserId": {
+          "type": "string"
+        },
+        "leaderDisplayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "meetingSchedule": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "archived"
+          ]
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "name",
+        "leaderUserId",
+        "leaderDisplayName",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PodMembership": {
+      "title": "PodMembership",
+      "description": "Study Pod membership scoped strictly to pod collaboration.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "podId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "roleInPod": {
+          "type": "string",
+          "enum": [
+            "member",
+            "leader"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "reassigned",
+            "inactive"
+          ]
+        },
+        "assignedBy": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "podId",
+        "userId",
+        "displayName",
+        "roleInPod",
+        "status",
+        "assignedBy",
+        "updatedAt"
+      ]
+    },
+    "PodCommitment": {
+      "title": "PodCommitment",
+      "description": "Weekly accountability goal and follow-up note inside a Study Pod.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "podId": {
+          "type": "string"
+        },
+        "weekId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "goalText": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        },
+        "obstacleNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "in_progress",
+            "completed",
+            "blocked"
+          ]
+        },
+        "followUpNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "podId",
+        "weekId",
+        "userId",
+        "displayName",
+        "goalText",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPodIndex": {
+      "title": "UserPodIndex",
+      "description": "User-scoped Study Pod membership index preventing cross-pod scanning.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "podId": {
+          "type": "string"
+        },
+        "podName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "userId": {
+          "type": "string"
+        },
+        "roleInPod": {
+          "type": "string",
+          "enum": [
+            "member",
+            "leader"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "reassigned",
+            "inactive"
+          ]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "podId",
+        "podName",
+        "userId",
+        "roleInPod",
+        "status",
+        "updatedAt"
+      ]
+    },
+    "SessionFollowUp": {
+      "title": "SessionFollowUp",
+      "description": "Post-session action or follow-up note attached to a FIRST CLASS LIVE session.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdByName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "sessionId",
+        "text",
+        "createdBy",
+        "createdByName",
+        "createdAt"
+      ]
+    },
+    "StudyPlanTask": {
+      "title": "StudyPlanTask",
+      "description": "Student-owned weekly study plan task separate from competency mastery.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "cohortId": {
+          "type": "string"
+        },
+        "weekId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "focusArea": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "plannedMinutes": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "planned",
+            "in_progress",
+            "completed",
+            "deferred"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "cohortId",
+        "weekId",
+        "title",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InterventionRule": {
+      "title": "InterventionRule",
+      "description": "Configurable Academic Intervention signal rule (never infers risk solely from missing data).",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "signalType": {
+          "type": "string",
+          "enum": [
+            "missed_assignments",
+            "low_mastery",
+            "poor_attendance",
+            "academic_decline",
+            "low_consistency",
+            "exam_readiness",
+            "potential_overload"
+          ]
+        },
+        "thresholdDescription": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        },
+        "evidenceSource": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "cooldownDays": {
+          "type": "integer"
+        },
+        "reviewPeriodDays": {
+          "type": "integer"
+        },
+        "minimumEvidenceNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "repeatPolicy": {
+          "type": "string",
+          "enum": [
+            "block_repeat_without_review",
+            "allow_after_cooldown",
+            "escalate_to_coach"
+          ]
+        },
+        "recipientRole": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "recommendedAction": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "escalationCriteria": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "closureCriteria": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "active",
+            "paused"
+          ]
+        },
+        "version": {
+          "type": "integer"
+        },
+        "versionTag": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "approvalStatus": {
+          "type": "string",
+          "enum": [
+            "draft_review",
+            "proposed_v1",
+            "approved",
+            "retired"
+          ]
+        },
+        "priorityWeights": {
+          "type": "object",
+          "description": "Six priority component weights totaling 100%."
+        },
+        "priorityThresholds": {
+          "type": "object",
+          "description": "Priority classification cutoffs (criticalMin, highMin, moderateMin)."
+        },
+        "effectivenessWeights": {
+          "type": "object",
+          "description": "Five effectiveness component weights totaling 100%."
+        },
+        "effectivenessThresholds": {
+          "type": "object",
+          "description": "Effectiveness classification cutoffs (highlyEffectiveMin, effectiveMin, partiallyEffectiveMin)."
+        },
+        "selectionMapping": {
+          "type": "array",
+          "description": "Eight-scenario intervention selection strategy mapping."
+        },
+        "defaultOutcomeClassification": {
+          "type": "string",
+          "enum": [
+            "successful",
+            "partially_successful",
+            "unsuccessful",
+            "no_measurable_change",
+            "deteriorated",
+            "insufficient_evidence",
+            "student_declined",
+            "abandoned"
+          ]
+        },
+        "changeNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "signalType",
+        "thresholdDescription",
+        "evidenceSource",
+        "cooldownDays",
+        "recipientRole",
+        "recommendedAction",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InterventionRuleVersionSnapshot": {
+      "title": "InterventionRuleVersionSnapshot",
+      "description": "Append-only immutable snapshot of an InterventionRule governance version.",
+      "type": "object",
+      "properties": {
+        "ruleId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "versionTag": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "signalType": {
+          "type": "string"
+        },
+        "approvalStatus": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "cooldownDays": {
+          "type": "integer"
+        },
+        "reviewPeriodDays": {
+          "type": "integer"
+        },
+        "minimumEvidenceNote": {
+          "type": "string"
+        },
+        "repeatPolicy": {
+          "type": "string"
+        },
+        "priorityWeights": {
+          "type": "object"
+        },
+        "priorityThresholds": {
+          "type": "object"
+        },
+        "effectivenessWeights": {
+          "type": "object"
+        },
+        "effectivenessThresholds": {
+          "type": "object"
+        },
+        "selectionMapping": {
+          "type": "array"
+        },
+        "escalationCriteria": {
+          "type": "string"
+        },
+        "closureCriteria": {
+          "type": "string"
+        },
+        "changeNote": {
+          "type": "string"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ruleId",
+        "version",
+        "title",
+        "signalType",
+        "status",
+        "createdBy",
+        "createdAt"
+      ]
+    },
+    "InterventionRecord": {
+      "title": "InterventionRecord",
+      "description": "Evidence-grounded intervention record flagged for human review where high-impact.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "cohortId": {
+          "type": "string"
+        },
+        "ruleId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "signalType": {
+          "type": "string"
+        },
+        "detectionOutcome": {
+          "type": "string",
+          "enum": [
+            "risk_detected",
+            "insufficient_information"
+          ]
+        },
+        "interventionType": {
+          "type": "string",
+          "enum": [
+            "recovery_plan",
+            "coaching",
+            "revision_plan",
+            "live_intervention",
+            "accountability_challenge",
+            "pod_support",
+            "academic_support"
+          ]
+        },
+        "evidenceSummary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "recommendedAction": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "requiresHumanReview": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "in_review",
+            "in_progress",
+            "resolved",
+            "dismissed"
+          ]
+        },
+        "reviewNote": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "ruleVersion": {
+          "type": "integer"
+        },
+        "interventionPriorityScore": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "interventionPriorityBand": {
+          "type": "string",
+          "enum": [
+            "Critical",
+            "High",
+            "Moderate",
+            "Low",
+            "Insufficient Evidence"
+          ]
+        },
+        "priorityExplanation": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "selectionRationale": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "adaptationNote": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "measurementWindowDays": {
+          "type": "integer"
+        },
+        "preInterventionState": {
+          "type": "object"
+        },
+        "postInterventionState": {
+          "type": "object"
+        },
+        "effectivenessScore": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "effectivenessBand": {
+          "type": "string",
+          "enum": [
+            "Highly Effective",
+            "Effective",
+            "Partially Effective",
+            "Ineffective",
+            "Not Yet Evaluated"
+          ]
+        },
+        "outcomeClassification": {
+          "type": "string",
+          "enum": [
+            "successful",
+            "partially_successful",
+            "unsuccessful",
+            "no_measurable_change",
+            "deteriorated",
+            "insufficient_evidence",
+            "student_declined",
+            "abandoned"
+          ]
+        },
+        "outcomeEvidenceSummary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "causalClaimAllowed": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "cohortId",
+        "signalType",
+        "detectionOutcome",
+        "interventionType",
+        "evidenceSummary",
+        "recommendedAction",
+        "requiresHumanReview",
+        "status",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeeklyReport": {
+      "title": "WeeklyReport",
+      "description": "Immutable evidence-grounded weekly academic progress report snapshot.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "cohortId": {
+          "type": "string"
+        },
+        "weekId": {
+          "type": "string"
+        },
+        "weekLabel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "contentCompletedCount": {
+          "type": "integer"
+        },
+        "contentRequiredCount": {
+          "type": "integer"
+        },
+        "assignmentsSubmittedCount": {
+          "type": "integer"
+        },
+        "quizAttemptsCount": {
+          "type": "integer"
+        },
+        "masteryDemonstratedCount": {
+          "type": "integer"
+        },
+        "masteryTotalRecords": {
+          "type": "integer"
+        },
+        "attendanceRecordedCount": {
+          "type": "integer"
+        },
+        "studyTasksCompletedCount": {
+          "type": "integer"
+        },
+        "studyTasksTotalCount": {
+          "type": "integer"
+        },
+        "openInterventionsCount": {
+          "type": "integer"
+        },
+        "unavailableMetrics": {
+          "type": "array"
+        },
+        "dataCoverageNote": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "formProvider": {
+          "type": "string",
+          "enum": ["tally", "google_form"]
+        },
+        "formUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "stressLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "lecturesAttended": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "weekFruitfulness": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "curriculumCompleted": {
+          "type": "string",
+          "enum": ["yes", "partial", "no"]
+        },
+        "winsHighlight": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "challengesNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "nextWeekFocus": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "deliveryChannel": {
+          "type": "string",
+          "enum": ["email", "whatsapp", "both", "in_app_only"]
+        },
+        "deliveryTarget": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": ["saved_pending_provider", "in_app_only"]
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "cohortId",
+        "weekId",
+        "weekLabel",
+        "contentCompletedCount",
+        "contentRequiredCount",
+        "assignmentsSubmittedCount",
+        "quizAttemptsCount",
+        "masteryDemonstratedCount",
+        "masteryTotalRecords",
+        "attendanceRecordedCount",
+        "studyTasksCompletedCount",
+        "studyTasksTotalCount",
+        "openInterventionsCount",
+        "unavailableMetrics",
+        "dataCoverageNote",
+        "createdBy",
+        "createdAt"
+      ]
+    },
+    "AiCoachLog": {
+      "title": "AiCoachLog",
+      "description": "Append-only audit record of AI Academic Coach briefings with model, prompt version, and cited platform records.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "cohortId": {
+          "type": "string"
+        },
+        "promptVersion": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "focusQuestion": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "observations": {
+          "type": "array"
+        },
+        "recommendations": {
+          "type": "array"
+        },
+        "uncertaintyNote": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "citedRecordIds": {
+          "type": "array"
+        },
+        "requiresHumanReview": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "cohortId",
+        "promptVersion",
+        "model",
+        "headline",
+        "observations",
+        "recommendations",
+        "uncertaintyNote",
+        "citedRecordIds",
+        "requiresHumanReview",
+        "createdAt"
+      ]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Verified opportunity listing with source, verification date, and eligibility disclosure (never guaranteed eligibility).",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "scholarship",
+            "internship",
+            "research",
+            "graduate_school",
+            "leadership",
+            "fellowship",
+            "career",
+            "competition",
+            "first_class_approved"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "eligibilitySummary": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "locationOrRemote": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deadline": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "applicationUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "verificationDate": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "matchingRationale": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "published",
+            "archived"
+          ]
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "source",
+        "eligibilitySummary",
+        "locationOrRemote",
+        "applicationUrl",
+        "verificationDate",
+        "status",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Actionable in-app notification with deduplication key and honest delivery status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "cohortId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "session",
+            "assignment",
+            "risk",
+            "opportunity",
+            "goal",
+            "intervention",
+            "milestone",
+            "pod",
+            "system"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "actionLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "actionTarget": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "dedupKey": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": [
+            "in_app_delivered"
+          ]
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "category",
+        "title",
+        "body",
+        "dedupKey",
+        "isRead",
+        "deliveryStatus",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationPreference": {
+      "title": "NotificationPreference",
+      "description": "User-managed notification delivery preferences and quiet hours.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "inAppEnabled": {
+          "type": "boolean"
+        },
+        "emailEnabled": {
+          "type": "boolean"
+        },
+        "whatsappEnabled": {
+          "type": "boolean"
+        },
+        "pushEnabled": {
+          "type": "boolean"
+        },
+        "quietHoursStart": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "quietHoursEnd": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "timezone": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "mutedCategories": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "inAppEnabled",
+        "timezone",
+        "mutedCategories",
+        "updatedAt"
+      ]
+    },
+    "SubscriptionPlan": {
+      "title": "SubscriptionPlan",
+      "description": "Configurable plan shell awaiting product-owner commercial policy and payment provider confirmation.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": [
+            "unconfigured",
+            "monthly",
+            "quarterly",
+            "annual",
+            "one_time"
+          ]
+        },
+        "priceLabel": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "currency": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "entitlements": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "active",
+            "archived"
+          ]
+        },
+        "providerStatus": {
+          "type": "string",
+          "enum": [
+            "pending_product_owner_confirmation"
+          ]
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "description",
+        "billingCycle",
+        "entitlements",
+        "status",
+        "providerStatus",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SubscriptionRecord": {
+      "title": "SubscriptionRecord",
+      "description": "Student entitlement/subscription record with honest payment status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "planId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "planName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "cohortId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending_provider",
+            "active",
+            "expired",
+            "cancelled"
+          ]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": [
+            "not_configured",
+            "pending",
+            "manual_grant",
+            "paid",
+            "refunded"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "planId",
+        "planName",
+        "status",
+        "paymentStatus",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GraduationCriteria": {
+      "title": "GraduationCriteria",
+      "description": "Configurable programme graduation requirements and alumni access policy.",
+      "type": "object",
+      "properties": {
+        "programmeId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "minRequiredBlocksCount": {
+          "type": "integer"
+        },
+        "minSubmittedAssignmentsCount": {
+          "type": "integer"
+        },
+        "minDemonstratedMasteryCount": {
+          "type": "integer"
+        },
+        "minAttendancePresentCount": {
+          "type": "integer"
+        },
+        "alumniAccessSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "certificateEnabled": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "active",
+            "archived"
+          ]
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "programmeId",
+        "title",
+        "minRequiredBlocksCount",
+        "minSubmittedAssignmentsCount",
+        "minDemonstratedMasteryCount",
+        "minAttendancePresentCount",
+        "certificateEnabled",
+        "status",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GraduationRecord": {
+      "title": "GraduationRecord",
+      "description": "Human-reviewed graduation and alumni status record built from persisted evidence counts.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "cohortId": {
+          "type": "string"
+        },
+        "programmeId": {
+          "type": "string"
+        },
+        "criteriaId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "in_progress",
+            "eligible_for_review",
+            "graduated",
+            "alumni_active",
+            "deferred"
+          ]
+        },
+        "observedBlocksCount": {
+          "type": "integer"
+        },
+        "observedAssignmentsCount": {
+          "type": "integer"
+        },
+        "observedMasteryCount": {
+          "type": "integer"
+        },
+        "observedAttendanceCount": {
+          "type": "integer"
+        },
+        "coachRecommendation": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "nextSteps": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "alumniAccessEnabled": {
+          "type": "boolean"
+        },
+        "certificateIssued": {
+          "type": "boolean"
+        },
+        "reviewedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "cohortId",
+        "programmeId",
+        "criteriaId",
+        "status",
+        "observedBlocksCount",
+        "observedAssignmentsCount",
+        "observedMasteryCount",
+        "observedAttendanceCount",
+        "alumniAccessEnabled",
+        "certificateIssued",
+        "reviewedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentAcademicProfile": {
+      "title": "StudentAcademicProfile",
+      "description": "Permanent student academic profile and single onboarding goal.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "institution": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "level": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "programmeName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "cgpaScale": {
+          "type": "number"
+        },
+        "currentCgpa": {
+          "type": "number"
+        },
+        "targetCgpa": {
+          "type": "number"
+        },
+        "cgpaSource": {
+          "type": "string",
+          "enum": [
+            "self_reported",
+            "institutionally_verified"
+          ]
+        },
+        "studyHabits": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "preferredStudyTime": {
+          "type": "string",
+          "enum": [
+            "morning",
+            "afternoon",
+            "evening",
+            "night",
+            "flexible"
+          ]
+        },
+        "learningPreference": {
+          "type": "string",
+          "enum": [
+            "visual",
+            "reading",
+            "practice",
+            "discussion",
+            "mixed"
+          ]
+        },
+        "confidenceLevel": {
+          "type": "integer"
+        },
+        "primaryChallenge": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "academicChallenges": {
+          "type": "array"
+        },
+        "supportNeeds": {
+          "type": "array"
+        },
+        "goalTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "goalType": {
+          "type": "string",
+          "enum": [
+            "numeric",
+            "qualitative"
+          ]
+        },
+        "goalDirection": {
+          "type": "string",
+          "enum": [
+            "increasing",
+            "decreasing"
+          ]
+        },
+        "goalUnit": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "goalBaseline": {
+          "type": "number"
+        },
+        "goalCurrent": {
+          "type": "number"
+        },
+        "goalTarget": {
+          "type": "number"
+        },
+        "goalCompletedMilestones": {
+          "type": "integer"
+        },
+        "goalTotalMilestones": {
+          "type": "integer"
+        },
+        "goalUpdatedReason": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "onboardingCompleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "institution",
+        "department",
+        "level",
+        "programmeName",
+        "cgpaScale",
+        "cgpaSource",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GoalHistoryEntry": {
+      "title": "GoalHistoryEntry",
+      "description": "Append-only onboarding goal change history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "goalTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "previousTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "goalType": {
+          "type": "string",
+          "enum": [
+            "numeric",
+            "qualitative"
+          ]
+        },
+        "goalDirection": {
+          "type": "string",
+          "enum": [
+            "increasing",
+            "decreasing"
+          ]
+        },
+        "goalUnit": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "goalBaseline": {
+          "type": "number"
+        },
+        "goalCurrent": {
+          "type": "number"
+        },
+        "goalTarget": {
+          "type": "number"
+        },
+        "originalTarget": {
+          "type": "number"
+        },
+        "previousTarget": {
+          "type": "number"
+        },
+        "goalCompletedMilestones": {
+          "type": "integer"
+        },
+        "goalTotalMilestones": {
+          "type": "integer"
+        },
+        "effectiveDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "goalTitle",
+        "goalType",
+        "goalDirection",
+        "recordedAt"
+      ]
+    },
+    "AcademicSemester": {
+      "title": "AcademicSemester",
+      "description": "Student semester record (active, completed, or archived; completed semesters preserved).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "academicYear": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "termName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "completed",
+            "archived"
+          ]
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "endDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "label",
+        "academicYear",
+        "termName",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AcademicCourse": {
+      "title": "AcademicCourse",
+      "description": "Student course scoped to a semester; verifiedMasteryPct is admin/assessor-only.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "semesterId": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "creditUnits": {
+          "type": "number"
+        },
+        "selfConfidencePct": {
+          "type": "number"
+        },
+        "verifiedMasteryPct": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "semesterId",
+        "code",
+        "title",
+        "creditUnits",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CourseAssessment": {
+      "title": "CourseAssessment",
+      "description": "Course test, exam, or assignment score with explicit provenance.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "semesterId": {
+          "type": "string"
+        },
+        "courseId": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "test",
+            "exam",
+            "assignment"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "scorePct": {
+          "type": "number"
+        },
+        "takenAt": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "self_reported",
+            "institutionally_verified"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "semesterId",
+        "courseId",
+        "type",
+        "title",
+        "scorePct",
+        "takenAt",
+        "source",
+        "createdAt"
+      ]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Student timed study session (start/stop/complete/abandon).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "semesterId": {
+          "type": "string"
+        },
+        "courseId": {
+          "type": "string"
+        },
+        "focusLabel": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "completed",
+            "abandoned"
+          ]
+        },
+        "startedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "endedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "focusLabel",
+        "status",
+        "startedAtIso",
+        "durationMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AcademicMission": {
+      "title": "AcademicMission",
+      "description": "Decision-engine or student-initiated academic mission with retained history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "courseId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "objective": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "targetMinutes": {
+          "type": "integer"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "focus_engine",
+            "student_created"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "completed",
+            "abandoned"
+          ]
+        },
+        "startedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "completedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "objective",
+        "targetMinutes",
+        "source",
+        "status",
+        "startedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CertificateRecord": {
+      "title": "CertificateRecord",
+      "description": "Immutable verified certificate proof record issued only after graduation criteria and human review are satisfied (excludes email/PII).",
+      "type": "object",
+      "properties": {
+        "certificateId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "programmeId": {
+          "type": "string"
+        },
+        "programmeTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "cohortId": {
+          "type": "string"
+        },
+        "cohortName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "criteriaId": {
+          "type": "string"
+        },
+        "graduationRecordId": {
+          "type": "string"
+        },
+        "certificateTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "issuedDate": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "valid",
+            "revoked"
+          ]
+        },
+        "issuedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "certificateId",
+        "userId",
+        "studentName",
+        "programmeId",
+        "programmeTitle",
+        "cohortId",
+        "cohortName",
+        "criteriaId",
+        "graduationRecordId",
+        "certificateTitle",
+        "issuedDate",
+        "status",
+        "issuedBy",
+        "createdAt"
+      ]
+    },
+    "PlaybackProgress": {
+      "title": "PlaybackProgress",
+      "description": "Owner-isolated enrolment-scoped video playback position. Separate from competency mastery.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "cohortId": {
+          "type": "string"
+        },
+        "weekId": {
+          "type": "string"
+        },
+        "blockId": {
+          "type": "string"
+        },
+        "positionSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 86400
+        },
+        "durationSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 86400
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "completedAtIso": {
+          "type": "string"
+        },
+        "updatedByClientIso": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "cohortId",
+        "weekId",
+        "blockId",
+        "positionSeconds",
+        "durationSeconds",
+        "completed",
+        "updatedByClientIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AcademicDiagnostic": {
+      "title": "AcademicDiagnostic",
+      "description": "Append-only Module 04 academic intelligence baseline check-in (no invented composite score).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "instrumentVersion": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "responses": {
+          "type": "object"
+        },
+        "learningPreference": {
+          "type": "string",
+          "enum": [
+            "visual",
+            "reading",
+            "practice",
+            "discussion",
+            "mixed"
+          ]
+        },
+        "selfReportedStrengths": {
+          "type": "array"
+        },
+        "selfReportedChallenges": {
+          "type": "array"
+        },
+        "priorityGoalSummary": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "evidenceCoveragePct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "scoreStatus": {
+          "type": "string",
+          "enum": [
+            "NO_APPROVED_DIAGNOSTIC_SCORE"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "instrumentVersion",
+        "responses",
+        "learningPreference",
+        "selfReportedStrengths",
+        "selfReportedChallenges",
+        "priorityGoalSummary",
+        "evidenceCoveragePct",
+        "scoreStatus",
+        "createdAt"
+      ]
+    },
+    "LiveSessionMessage": {
+      "title": "LiveSessionMessage",
+      "description": "Cohort-scoped FIRST CLASS LIVE chat message or Q&A question with facilitator/coach answer.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "chat",
+            "question"
+          ]
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "answerText": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "answeredBy": {
+          "type": "string"
+        },
+        "answeredByName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "sessionId",
+        "userId",
+        "authorName",
+        "kind",
+        "body",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LivePoll": {
+      "title": "LivePoll",
+      "description": "Cohort LIVE session poll authored by facilitators, coaches, or admins.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "options": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "closed"
+          ]
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdByName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "sessionId",
+        "question",
+        "options",
+        "status",
+        "createdBy",
+        "createdByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LivePollVote": {
+      "title": "LivePollVote",
+      "description": "One immutable vote per user per LIVE poll.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "pollId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "optionIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "sessionId",
+        "pollId",
+        "userId",
+        "optionIndex",
+        "createdAt"
+      ]
+    },
+    "PodDiscussionPost": {
+      "title": "PodDiscussionPost",
+      "description": "Study Pod peer discussion thread (isolated from academic records per AT-12).",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "podId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1200
+        },
+        "isPinned": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "podId",
+        "userId",
+        "authorName",
+        "topic",
+        "body",
+        "isPinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PodCalendarEvent": {
+      "title": "PodCalendarEvent",
+      "description": "Study Pod scheduled check-in event with .ics calendar export support.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string"
+        },
+        "podId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "scheduledAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 360
+        },
+        "meetingUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdByName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cohortId",
+        "podId",
+        "title",
+        "scheduledAt",
+        "durationMinutes",
+        "createdBy",
+        "createdByName",
+        "createdAt"
+      ]
+    },
+    "AlumniProfile": {
+      "title": "AlumniProfile",
+      "description": "Opt-in public non-PII Alumni directory profile (strictly excludes email and phone).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "programmeTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "graduationCohortName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "interests": {
+          "type": "array"
+        },
+        "availableForMentoring": {
+          "type": "boolean"
+        },
+        "optInPublic": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "programmeTitle",
+        "graduationCohortName",
+        "department",
+        "headline",
+        "interests",
+        "availableForMentoring",
+        "optInPublic",
+        "updatedAt"
+      ]
+    },
+    "AlumniEvent": {
+      "title": "AlumniEvent",
+      "description": "Alumni networking, leadership, career, and reunion events with .ics calendar export.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "networking",
+            "leadership",
+            "career",
+            "workshop",
+            "reunion"
+          ]
+        },
+        "scheduledAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "minimum": 15,
+          "maximum": 480
+        },
+        "locationOrRemote": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "registrationUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "published",
+            "archived"
+          ]
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "eventType",
+        "scheduledAt",
+        "durationMinutes",
+        "locationOrRemote",
+        "description",
+        "status",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only operational and security audit record.",
+      "type": "object",
+      "properties": {
+        "actorUid": {
+          "type": "string"
+        },
+        "actorEmail": {
+          "type": "string",
+          "format": "email"
+        },
+        "actorRole": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "action": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "auth",
+            "user",
+            "admin",
+            "permission",
+            "config",
+            "oversight",
+            "maintenance",
+            "academic"
+          ]
+        },
+        "entityType": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "entityId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "targetUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "beforeSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "afterSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "actorUid",
+        "actorEmail",
+        "action",
+        "entityType",
+        "entityId",
+        "summary",
+        "createdAt"
+      ]
+    },
+    "PermissionGroup": {
+      "title": "PermissionGroup",
+      "description": "Reusable administrative permission group managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "permissions": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string"
+          }
+        },
+        "isSystemDefault": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "permissions",
+        "isSystemDefault",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminInvite": {
+      "title": "AdminInvite",
+      "description": "Email-bound, passwordless administrator onboarding invite (never grants super_admin).",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "programme_admin",
+            "content_editor"
+          ]
+        },
+        "permissionGroupIds": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string"
+          }
+        },
+        "permissions": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "claimed",
+            "revoked"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "invitedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "claimedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "email",
+        "role",
+        "permissionGroupIds",
+        "permissions",
+        "status",
+        "invitedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "Platform-wide non-secret configuration settings (singleton global).",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": {
+          "type": "boolean"
+        },
+        "maintenanceMessage": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "allowPublicSignup": {
+          "type": "boolean"
+        },
+        "requireVerifiedEmail": {
+          "type": "boolean"
+        },
+        "notifications": {
+          "type": "object",
+          "properties": {
+            "inAppEnabled": {
+              "type": "boolean"
+            },
+            "emailVerificationNote": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "externalSmsDeferred": {
+              "type": "boolean"
+            },
+            "externalWhatsappDeferred": {
+              "type": "boolean"
+            }
+          }
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "maintenanceMode",
+        "maintenanceMessage",
+        "allowPublicSignup",
+        "requireVerifiedEmail",
+        "notifications",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "PlatformGovernanceMeta": {
+      "title": "PlatformGovernanceMeta",
+      "description": "Platform governance counters and non-secret backup metadata (singleton governance).",
+      "type": "object",
+      "properties": {
+        "activeSuperAdminCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lastBackupExportAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lastBackupChecksum": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "activeSuperAdminCount",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profiles."
+    },
+    "/users/{userId}/enrollments/{cohortId}": {
+      "schema": {
+        "$ref": "#/entities/UserEnrollment"
+      },
+      "description": "User-scoped cohort index."
+    },
+    "/users/{userId}/podMemberships/{podId}": {
+      "schema": {
+        "$ref": "#/entities/UserPodIndex"
+      },
+      "description": "User-scoped Study Pod membership index."
+    },
+    "/users/{userId}/notificationPreferences/{prefId}": {
+      "schema": {
+        "$ref": "#/entities/NotificationPreference"
+      },
+      "description": "User notification delivery preferences."
+    },
+    "/users/{userId}/academicProfile/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/StudentAcademicProfile"
+      },
+      "description": "Permanent student academic profile and single onboarding goal."
+    },
+    "/users/{userId}/goalHistory/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/GoalHistoryEntry"
+      },
+      "description": "Append-only goal change snapshots."
+    },
+    "/users/{userId}/semesters/{semesterId}": {
+      "schema": {
+        "$ref": "#/entities/AcademicSemester"
+      },
+      "description": "Student semester records."
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": {
+        "$ref": "#/entities/AcademicCourse"
+      },
+      "description": "Student semester courses."
+    },
+    "/users/{userId}/courseAssessments/{assessmentId}": {
+      "schema": {
+        "$ref": "#/entities/CourseAssessment"
+      },
+      "description": "Student course tests, exams, and assignments."
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/StudySession"
+      },
+      "description": "Student timed study sessions."
+    },
+    "/users/{userId}/missions/{missionId}": {
+      "schema": {
+        "$ref": "#/entities/AcademicMission"
+      },
+      "description": "Student decision-engine missions with retained history."
+    },
+    "/users/{userId}/playbackProgress/{progressId}": {
+      "schema": {
+        "$ref": "#/entities/PlaybackProgress"
+      },
+      "description": "Student video playback position scoped to cohort enrolment, week, and content block."
+    },
+    "/users/{userId}/diagnostics/{diagnosticId}": {
+      "schema": {
+        "$ref": "#/entities/AcademicDiagnostic"
+      },
+      "description": "Append-only Module 04 academic intelligence baseline check-ins."
+    },
+    "/admins/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AdminRecord"
+      },
+      "description": "Admin privilege grants."
+    },
+    "/roleAssignments/{assignmentId}": {
+      "schema": {
+        "$ref": "#/entities/RoleAssignment"
+      },
+      "description": "Scoped role assignments."
+    },
+    "/programmes/{programmeId}": {
+      "schema": {
+        "$ref": "#/entities/Programme"
+      },
+      "description": "Programme templates."
+    },
+    "/programmes/{programmeId}/versions/{versionId}": {
+      "schema": {
+        "$ref": "#/entities/ProgrammeVersion"
+      },
+      "description": "Programme versions."
+    },
+    "/programmes/{programmeId}/versions/{versionId}/weeks/{weekId}": {
+      "schema": {
+        "$ref": "#/entities/CurriculumWeek"
+      },
+      "description": "Curriculum week templates."
+    },
+    "/programmes/{programmeId}/versions/{versionId}/weeks/{weekId}/blocks/{blockId}": {
+      "schema": {
+        "$ref": "#/entities/ContentBlock"
+      },
+      "description": "Versioned content blocks."
+    },
+    "/programmes/{programmeId}/versions/{versionId}/weeks/{weekId}/blocks/{blockId}/revisions/{revisionId}": {
+      "schema": {
+        "$ref": "#/entities/ContentRevision"
+      },
+      "description": "Immutable block revisions."
+    },
+    "/cohorts/{cohortId}": {
+      "schema": {
+        "$ref": "#/entities/Cohort"
+      },
+      "description": "Cohort deliveries."
+    },
+    "/cohorts/{cohortId}/memberships/{userId}": {
+      "schema": {
+        "$ref": "#/entities/CohortMembership"
+      },
+      "description": "Cohort memberships."
+    },
+    "/cohorts/{cohortId}/deliveredWeeks/{weekId}": {
+      "schema": {
+        "$ref": "#/entities/DeliveredWeek"
+      },
+      "description": "Released week snapshots."
+    },
+    "/cohorts/{cohortId}/deliveredWeeks/{weekId}/blocks/{blockId}": {
+      "schema": {
+        "$ref": "#/entities/DeliveredBlock"
+      },
+      "description": "Released content block snapshots."
+    },
+    "/cohorts/{cohortId}/activities/{activityId}": {
+      "schema": {
+        "$ref": "#/entities/LearningActivity"
+      },
+      "description": "Cohort-scoped assignments, worksheets, and quizzes."
+    },
+    "/cohorts/{cohortId}/liveSessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/LiveSession"
+      },
+      "description": "FIRST CLASS LIVE cohort sessions."
+    },
+    "/cohorts/{cohortId}/liveSessions/{sessionId}/attendance/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AttendanceRecord"
+      },
+      "description": "Session attendance records separate from mastery."
+    },
+    "/cohorts/{cohortId}/liveSessions/{sessionId}/followUps/{followUpId}": {
+      "schema": {
+        "$ref": "#/entities/SessionFollowUp"
+      },
+      "description": "Append-only session follow-up notes."
+    },
+    "/cohorts/{cohortId}/liveSessions/{sessionId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/LiveSessionMessage"
+      },
+      "description": "LIVE session chat and Q&A threads."
+    },
+    "/cohorts/{cohortId}/liveSessions/{sessionId}/polls/{pollId}": {
+      "schema": {
+        "$ref": "#/entities/LivePoll"
+      },
+      "description": "LIVE session polls."
+    },
+    "/cohorts/{cohortId}/liveSessions/{sessionId}/polls/{pollId}/votes/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LivePollVote"
+      },
+      "description": "One immutable vote per user per poll."
+    },
+    "/cohorts/{cohortId}/studyPods/{podId}": {
+      "schema": {
+        "$ref": "#/entities/StudyPod"
+      },
+      "description": "Cohort Study Pods."
+    },
+    "/cohorts/{cohortId}/studyPods/{podId}/memberships/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PodMembership"
+      },
+      "description": "Study Pod member and leader assignments."
+    },
+    "/cohorts/{cohortId}/studyPods/{podId}/commitments/{commitmentId}": {
+      "schema": {
+        "$ref": "#/entities/PodCommitment"
+      },
+      "description": "Weekly pod accountability commitments."
+    },
+    "/cohorts/{cohortId}/studyPods/{podId}/discussions/{postId}": {
+      "schema": {
+        "$ref": "#/entities/PodDiscussionPost"
+      },
+      "description": "Study Pod peer discussions."
+    },
+    "/cohorts/{cohortId}/studyPods/{podId}/events/{eventId}": {
+      "schema": {
+        "$ref": "#/entities/PodCalendarEvent"
+      },
+      "description": "Study Pod calendar events."
+    },
+    "/rubrics/{rubricId}": {
+      "schema": {
+        "$ref": "#/entities/Rubric"
+      },
+      "description": "Reusable rubric templates."
+    },
+    "/submissions/{submissionId}": {
+      "schema": {
+        "$ref": "#/entities/AssignmentSubmission"
+      },
+      "description": "Student assignment submissions."
+    },
+    "/submissions/{submissionId}/history/{historyId}": {
+      "schema": {
+        "$ref": "#/entities/SubmissionHistoryEntry"
+      },
+      "description": "Append-only submission history."
+    },
+    "/worksheetResponses/{responseId}": {
+      "schema": {
+        "$ref": "#/entities/WorksheetResponse"
+      },
+      "description": "Structured student worksheet responses."
+    },
+    "/quizAttempts/{attemptId}": {
+      "schema": {
+        "$ref": "#/entities/QuizAttempt"
+      },
+      "description": "Immutable quiz attempt records."
+    },
+    "/rubricEvaluations/{evaluationId}": {
+      "schema": {
+        "$ref": "#/entities/RubricEvaluation"
+      },
+      "description": "Immutable assessor rubric evaluations."
+    },
+    "/completionRecords/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/CompletionRecord"
+      },
+      "description": "Content completion and reflections."
+    },
+    "/masteryRecords/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/MasteryRecord"
+      },
+      "description": "Assessor-verified competency mastery."
+    },
+    "/metricDefinitions/{metricId}": {
+      "schema": {
+        "$ref": "#/entities/MetricDefinition"
+      },
+      "description": "Academic Intelligence Metric Registry."
+    },
+    "/metricDefinitions/{metricId}/versions/{versionId}": {
+      "schema": {
+        "$ref": "#/entities/MetricVersionSnapshot"
+      },
+      "description": "Immutable append-only metric definition version snapshots."
+    },
+    "/studyPlans/{planId}": {
+      "schema": {
+        "$ref": "#/entities/StudyPlanTask"
+      },
+      "description": "Student-owned weekly study tasks."
+    },
+    "/interventionRules/{ruleId}": {
+      "schema": {
+        "$ref": "#/entities/InterventionRule"
+      },
+      "description": "Configurable Academic Intervention signal rules."
+    },
+    "/interventionRules/{ruleId}/versions/{versionId}": {
+      "schema": {
+        "$ref": "#/entities/InterventionRuleVersionSnapshot"
+      },
+      "description": "Append-only immutable governance version snapshots for intervention rules."
+    },
+    "/interventions/{interventionId}": {
+      "schema": {
+        "$ref": "#/entities/InterventionRecord"
+      },
+      "description": "Student academic intervention records."
+    },
+    "/weeklyReports/{reportId}": {
+      "schema": {
+        "$ref": "#/entities/WeeklyReport"
+      },
+      "description": "Immutable weekly academic progress snapshots."
+    },
+    "/aiCoachLogs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/AiCoachLog"
+      },
+      "description": "Append-only AI Academic Coach audit logs."
+    },
+    "/opportunities/{opportunityId}": {
+      "schema": {
+        "$ref": "#/entities/Opportunity"
+      },
+      "description": "Verified Opportunity Hub listings."
+    },
+    "/notifications/{notificationId}": {
+      "schema": {
+        "$ref": "#/entities/Notification"
+      },
+      "description": "Actionable user notifications."
+    },
+    "/subscriptionPlans/{planId}": {
+      "schema": {
+        "$ref": "#/entities/SubscriptionPlan"
+      },
+      "description": "Configurable subscription plan definitions."
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": {
+        "$ref": "#/entities/SubscriptionRecord"
+      },
+      "description": "Student subscription and entitlement records."
+    },
+    "/graduationCriteria/{criteriaId}": {
+      "schema": {
+        "$ref": "#/entities/GraduationCriteria"
+      },
+      "description": "Configurable graduation requirements."
+    },
+    "/graduationRecords/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/GraduationRecord"
+      },
+      "description": "Human-reviewed graduation and alumni records."
+    },
+    "/certificates/{certificateId}": {
+      "schema": {
+        "$ref": "#/entities/CertificateRecord"
+      },
+      "description": "Immutable verified certificate records."
+    },
+    "/alumniProfiles/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AlumniProfile"
+      },
+      "description": "Opt-in public non-PII alumni directory profiles."
+    },
+    "/alumniEvents/{eventId}": {
+      "schema": {
+        "$ref": "#/entities/AlumniEvent"
+      },
+      "description": "Alumni networking, leadership, and reunion events."
+    },
+    "/auditLogs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/AuditLog"
+      },
+      "description": "Append-only audit trail."
+    },
+    "/permissionGroups/{groupId}": {
+      "schema": "PermissionGroup",
+      "description": "Reusable administrative permission groups."
+    },
+    "/adminInvites/{inviteId}": {
+      "schema": "AdminInvite",
+      "description": "Passwordless email-bound administrator invites."
+    },
+    "/systemConfig/{configId}": {
+      "schema": "SystemConfig",
+      "description": "Global non-secret system configuration."
+    },
+    "/platformMeta/{docId}": {
+      "schema": "PlatformGovernanceMeta",
+      "description": "Super Admin governance counters and backup checksum metadata."
+    },
+    "/communityConfig/{configId}": {
+      "schema": "CommunityConfig",
+      "description": "Admin-configurable Study Pod matching rules, capacities, and Academic Leaderboard scoring weights & caps."
+    },
+    "/communityProfiles/{userId}": {
+      "schema": "CommunityProfile",
+      "description": "Opt-in non-PII academic community profile used for cross-cohort Study Pod matching and notification preferences."
+    },
+    "/users/{userId}/communityPodMemberships/{podId}": {
+      "schema": "CommunityPodIndex",
+      "description": "Owner-readable index of a student's suggested, active, or past cross-cohort Study Pods."
+    },
+    "/communityPods/{podId}": {
+      "schema": "CommunityPod",
+      "description": "Cross-cohort peer-learning Study Pod distinct from programme cohorts."
+    },
+    "/communityPods/{podId}/memberships/{userId}": {
+      "schema": "CommunityPodMembership",
+      "description": "Student membership record within a cross-cohort Study Pod (suggested/active/declined/left/reassignment_requested)."
+    },
+    "/communityPods/{podId}/activities/{activityId}": {
+      "schema": "PodActivity",
+      "description": "Discussions, goals, shared challenges, study sessions, resources, announcements, and progress check-ins."
+    },
+    "/communityPods/{podId}/challengeCompletions/{completionId}": {
+      "schema": "PodChallengeCompletion",
+      "description": "Deduplicated member completions of shared Study Pod learning challenges."
+    },
+    "/communityPods/{podId}/reports/{reportId}": {
+      "schema": "PodModerationReport",
+      "description": "Student-submitted moderation and safety reports for Study Pod activities."
+    },
+    "/leaderboardEntries/{userId}": {
+      "schema": "LeaderboardEntry",
+      "description": "Opt-in non-PII Academic Leaderboard projection excluding private academic records, risk scores, wellbeing, and coaching notes."
+    }
+  }
+}
